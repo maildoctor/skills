@@ -24,6 +24,7 @@ Ask your agent things like:
 - "Why do my emails from example.com go to spam?"
 - "Gmail bounces our mail with 550 5.7.26. Fix it."
 - "Is it safe to move example.com's DMARC to p=reject?"
+- "Our SPF record gives permerror / too many DNS lookups. Which includes can we cut?"
 
 The agent checks the domain, gives you the exact DNS records to change, and checks again after you change them.
 

@@ -32,6 +32,8 @@ Public DNS still honors each record's TTL, so a change can take a few minutes to
 - All fixes as a BIND zone file: `curl -s "https://maildoctor.dev/zone?domain=example.com"`
 - Explain one email's headers (SPF, DKIM, DMARC results, alignment, sending service, delays):
   `curl -s -X POST "https://maildoctor.dev/tools/email-header-analyzer?format=json" -H "Content-Type: text/plain" --data-binary @headers.txt`
+- SPF permerror or "too many DNS lookups": the include tree, the cost of each include, and a safe trimmed record:
+  `curl -s "https://maildoctor.dev/tools/spf-lookup-counter?domain=example.com&format=md"`
 - Bounce-code guides, one per error: https://maildoctor.dev/guides
 - OpenAPI spec: https://maildoctor.dev/openapi.json
 - Remote MCP server (no auth): https://maildoctor.dev/mcp
@@ -42,4 +44,5 @@ Public DNS still honors each record's TTL, so a change can take a few minutes to
 2. Give the exact DNS record from the report: type, host and value. Say whether it adds a record or replaces one.
 3. Link the guide from `guide_url` or `guides[]`, and `report_url` for a page the person can share.
 4. Before suggesting DMARC `p=reject`, read `safe_to_enforce`: it lists the services that would fail.
-5. A 429 response means too many fresh checks from your IP. Wait a few minutes.
+5. When the SPF check has a `tool_url`, fetch it (or the same URL with `format=md`) for the exact includes to cut and a safe trimmed record.
+6. A 429 response means too many fresh checks from your IP. Wait a few minutes.
