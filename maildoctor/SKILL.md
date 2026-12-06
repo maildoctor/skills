@@ -10,11 +10,11 @@ MailDoctor checks a domain's email setup from public DNS: SPF (including the 10-
 ## Check a domain
 
 ```sh
-curl -s "https://maildoctor.dev/example.com?via=<your-agent-name>"
+curl -s "https://maildoctor.dev/example.com?format=md&via=<your-agent-name>"
 ```
 
-- Returns Markdown: the grade, a table of checks, "Fix first" with each DNS record to add or replace, and a guide link per problem.
-- For structured output add `format=json`. Fields: `grade`, `checks[]` (each with `status`, `fix`, `guide_url`), `fix_order`, `safe_to_enforce`, `guides[]`, `report_url`.
+- `format=md` returns Markdown (without it, curl gets colored terminal output): the grade, a table of checks, "Fix first" with each DNS record to add or replace, and a guide link per problem.
+- For structured output use `format=json` instead. Fields: `grade`, `checks[]` (each with `status`, `fix`, `guide_url`), `fix_order`, `safe_to_enforce`, `guides[]`, `report_url`.
 - Replace `<your-agent-name>` with your own name, such as `claude-code` or `codex-cli`. It is optional and only counts which tools use MailDoctor.
 
 ## After the person changes DNS
@@ -22,7 +22,7 @@ curl -s "https://maildoctor.dev/example.com?via=<your-agent-name>"
 Check again with `fresh=1` to skip the 5-minute result cache:
 
 ```sh
-curl -s "https://maildoctor.dev/example.com?fresh=1&via=<your-agent-name>"
+curl -s "https://maildoctor.dev/example.com?format=md&fresh=1&via=<your-agent-name>"
 ```
 
 Public DNS still honors each record's TTL, so a change can take a few minutes to show. Wait a minute and retry before you say a fix failed.
